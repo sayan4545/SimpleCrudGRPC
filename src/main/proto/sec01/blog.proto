@@ -1,0 +1,37 @@
+syntax = "proto3";
+option java_package = "com.sayan.models.sec01";
+package sec01;
+option java_multiple_files = true;
+
+
+message Blog{
+  int64 blogId = 1;
+  string blogName = 2;
+  string blogOwner = 3;
+}
+
+message BlogRequest{
+  Blog blog = 1;
+}
+
+message BlogResponse{
+  Blog blog = 1;
+}
+
+message BlogIdRequest{
+  int64 blogId = 1;
+}
+
+message BlogListResponse{
+  repeated Blog blogs = 1;
+}
+message BlogOwnerName{
+  string BlogOwner = 1;
+}
+
+service BlogService{
+  rpc CreateBlog(BlogRequest) returns (BlogResponse);
+  rpc GetBlogById(BlogIdRequest) returns (BlogResponse);
+  rpc ListBlogsByOwner(BlogOwnerName) returns (BlogListResponse);
+
+}
