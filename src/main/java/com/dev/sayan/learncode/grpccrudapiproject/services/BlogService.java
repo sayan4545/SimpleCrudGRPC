@@ -3,6 +3,7 @@ package com.dev.sayan.learncode.grpccrudapiproject.services;
 import com.dev.sayan.learncode.grpccrudapiproject.entity.BlogEntity;
 import com.dev.sayan.learncode.grpccrudapiproject.mappers.BlogMapper;
 import com.dev.sayan.learncode.grpccrudapiproject.repository.BlogRepository;
+import com.google.protobuf.Empty;
 import com.sayan.models.sec01.*;
 import io.grpc.stub.StreamObserver;
 import lombok.RequiredArgsConstructor;
@@ -53,6 +54,16 @@ public class BlogService extends BlogServiceGrpc.BlogServiceImplBase {
                 .addAllBlogs(blogList)
                 .build();
         responseObserver.onNext(response);
+        responseObserver.onCompleted();
+    }
+
+    @Override
+    public void deleteBlogByBlogId(BlogIdRequest request, StreamObserver<Empty> responseObserver) {
+        BlogEntity blogEntity = blogRepository.findById(request.getBlogId())
+                .orElseThrow(()-> new RuntimeException("No blog exist by the id"));
+        blogRepository.deleteById(request.getBlogId());
+        //var response = Empty.getDefaultInstance();
+        responseObserver.onNext(Empty.getDefaultInstance());
         responseObserver.onCompleted();
     }
 }

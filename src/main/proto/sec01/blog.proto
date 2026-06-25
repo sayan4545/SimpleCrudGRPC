@@ -2,6 +2,7 @@ syntax = "proto3";
 option java_package = "com.sayan.models.sec01";
 package sec01;
 option java_multiple_files = true;
+import "google/protobuf/empty.proto";
 
 
 message Blog{
@@ -33,5 +34,6 @@ service BlogService{
   rpc CreateBlog(BlogRequest) returns (BlogResponse);
   rpc GetBlogById(BlogIdRequest) returns (BlogResponse);
   rpc ListBlogsByOwner(BlogOwnerName) returns (BlogListResponse);
+  rpc DeleteBlogByBlogId(BlogIdRequest) returns (google.protobuf.Empty);
 
 }
